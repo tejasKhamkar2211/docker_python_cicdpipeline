@@ -1,0 +1,312 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Explore India | Incredible India Tourism</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">Explore<span>India.</span></div>
+
+    <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#destinations">Destinations</a>
+        <a href="#about">About</a>
+        <a href="#destinations" class="nav-btn">Explore Now ↗</a>
+    </div>
+</nav>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+
+        <div class="hero-label">
+            ✦ DISCOVER THE MAGIC OF INDIA
+        </div>
+
+        <h1>
+            Explore India.<br>
+            <span>Find Yourself.</span>
+        </h1>
+
+        <p>
+            From the majestic Himalayas to tropical beaches,
+            ancient temples to royal palaces — discover the
+            incredible beauty, culture and experiences of India.
+        </p>
+
+        <a href="#destinations" class="hero-btn">
+            Discover Destinations →
+        </a>
+
+    </div>
+</section>
+
+<div class="stats">
+
+    <div class="stat">
+        <h2>28+</h2>
+        <p>States to Explore</p>
+    </div>
+
+    <div class="stat">
+        <h2>100+</h2>
+        <p>Unique Experiences</p>
+    </div>
+
+    <div class="stat">
+        <h2>∞</h2>
+        <p>Beautiful Memories</p>
+    </div>
+
+</div>
+
+<section class="section" id="destinations">
+
+    <div class="section-heading">
+        <div class="eyebrow">Explore Incredible India</div>
+
+        <h2>Discover Amazing Places</h2>
+
+        <p>
+            Handpicked destinations for your next unforgettable journey.
+        </p>
+    </div>
+
+    <div class="search-box">
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search destination or state..."
+            oninput="filterPlaces()"
+        >
+
+        <button onclick="filterPlaces()">Search</button>
+
+    </div>
+
+    <div class="filters">
+
+        <button class="filter-btn active" onclick="setCategory('All', this)">
+            All Places
+        </button>
+
+        <button class="filter-btn" onclick="setCategory('Mountains', this)">
+            🏔️ Mountains
+        </button>
+
+        <button class="filter-btn" onclick="setCategory('Beaches', this)">
+            🏖️ Beaches
+        </button>
+
+        <button class="filter-btn" onclick="setCategory('Heritage', this)">
+            🏛️ Heritage
+        </button>
+
+        <button class="filter-btn" onclick="setCategory('Spiritual', this)">
+            🪔 Spiritual
+        </button>
+
+        <button class="filter-btn" onclick="setCategory('Nature', this)">
+            🌿 Nature
+        </button>
+
+    </div>
+
+    <div class="grid" id="destinationGrid">
+
+        {% for place in destinations %}
+
+        <div class="destination-card"
+             data-category="{{ place.category }}"
+             data-search="{{ (place.name + ' ' + place.state + ' ' + place.category)|lower }}">
+
+            <div class="card-image">
+
+                <img
+                    src="{{ place.image }}"
+                    alt="{{ place.name }}"
+                    loading="lazy"
+                >
+
+                <span class="category-tag">
+                    {{ place.emoji }} {{ place.category }}
+                </span>
+
+            </div>
+
+            <div class="card-content">
+
+                <div class="card-location">
+                    📍 {{ place.state }}
+                </div>
+
+                <h3>{{ place.name }}</h3>
+
+                <p>{{ place.description }}</p>
+
+                <div class="card-footer">
+
+                    <span>☀️ {{ place.season }}</span>
+
+                    <a class="explore-link"
+                       href="https://www.google.com/search?q={{ place.name|urlencode }}+tourism"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Explore ↗
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    <p id="noResults" class="no-results">
+        No destinations found. Try another search.
+    </p>
+
+</section>
+
+<section class="feature" id="about">
+
+    <div class="feature-inner">
+
+        <div class="feature-text">
+
+            <div class="eyebrow">
+                EXPERIENCE THE EXTRAORDINARY
+            </div>
+
+            <h2>Discover the Beauty of Kerala</h2>
+
+            <p>
+                Experience peaceful backwaters, traditional houseboats,
+                lush green landscapes and unforgettable sunsets.
+                Discover the natural beauty of God's Own Country.
+            </p>
+
+            <a href="https://www.keralatourism.org/"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="hero-btn">
+                Explore Kerala →
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<footer>
+
+    <div class="footer-content">
+
+        <div>
+            <h3>Explore<span class="footer-highlight">India.</span></h3>
+            <p>Discover the beauty, culture and heritage of Incredible India.</p>
+        </div>
+
+        <div>
+            <h3>Explore</h3>
+            <p>
+                <a href="#home">Home</a><br>
+                <a href="#destinations">Destinations</a><br>
+                <a href="#about">About India</a>
+            </p>
+        </div>
+
+        <div>
+            <h3>Useful Links</h3>
+            <p>
+                <a href="https://www.incredibleindia.gov.in/" target="_blank">
+                    Incredible India
+                </a><br>
+                <a href="https://www.keralatourism.org/" target="_blank">
+                    Kerala Tourism
+                </a>
+            </p>
+        </div>
+
+    </div>
+
+    <div class="copyright">
+        <p>© 2026 Explore India. Made with ❤️ for India.</p>
+    </div>
+
+</footer>
+
+<script>
+
+let selectedCategory = "All";
+
+function setCategory(category, button) {
+
+    selectedCategory = category;
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.classList.remove('active');
+    });
+
+    button.classList.add('active');
+
+    filterPlaces();
+}
+
+function filterPlaces() {
+
+    const searchValue =
+        document.getElementById('searchInput')
+        .value.toLowerCase().trim();
+
+    const cards =
+        document.querySelectorAll('.destination-card');
+
+    let visibleCount = 0;
+
+    cards.forEach(card => {
+
+        const category = card.dataset.category;
+        const searchText = card.dataset.search;
+
+        const matchesSearch = searchText.includes(searchValue);
+
+        const matchesCategory =
+            selectedCategory === "All" ||
+            category === selectedCategory;
+
+        if (matchesSearch && matchesCategory) {
+            card.style.display = "block";
+            visibleCount++;
+        } else {
+            card.style.display = "none";
+        }
+
+    });
+
+    document.getElementById('noResults').style.display =
+        visibleCount === 0 ? "block" : "none";
+}
+
+</script>
+
+</body>
+</html>
