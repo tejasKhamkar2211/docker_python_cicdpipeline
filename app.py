@@ -19,7 +19,7 @@ destinations = [
         "category": "Nature",
         "description": "Experience peaceful houseboat journeys through beautiful green waterways.",
         "season": "September - March",
-        "image": "https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=1000&q=85",
+        "image": "https://keral-tourism.weebly.com/blog/kerala-tour-packages-a-journey-for-natural-beauty-in-kerala",
         "emoji": "🌴"
     },
     {
